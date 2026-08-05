@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Coco Town</title>
+
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --bg-surface: #f4fbf7;
+      --primary: #0e8345;
+      --primary-dark: #095c30;
+      --accent-light: #e8f7ee;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #d1e7dd;
+      --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: var(--primary);
+    }
+
+    .nav-phone {
+      font-size: 14px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Hero Section with Custom Image Background */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 8vw 80px 8vw;
+      /* Background setup using the Coco Town Entrance Image */
+      background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.7) 45%, rgba(0,0,0,0.2) 100%),
+                  url('cf6752d5922ed43.jpeg') center/cover no-repeat;
+      position: relative;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 650px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      padding: 45px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--primary);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-p {
+      color: var(--text-muted);
+      font-size: 17px;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+
+    /* Primary CTA Button */
+    .btn-cta {
+      display: inline-block;
+      padding: 16px 36px;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(14, 131, 69, 0.25);
+    }
+
+    .btn-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(14, 131, 69, 0.35);
+    }
+
+    /* Sections */
+    .section {
+      padding: 100px 8vw;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* Villa Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 35px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(14, 131, 69, 0.1);
+      background: #ffffff;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .price-tag {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin-bottom: 30px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .spec-list li {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .spec-list li strong {
+      color: var(--text-main);
+    }
+
+    /* Contact Section Card */
+    .contact-section {
+      background: var(--accent-light);
+      padding: 80px 8vw;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 50px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 15px;
+      font-family: var(--font-family);
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 15px 25px; }
+      .hero { 
+        padding-left: 5vw; 
+        padding-right: 5vw;
+        background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%),
+                    url('cf6752d5922ed43.jpeg') center/cover no-repeat;
+      }
+      .hero-content { padding: 25px; }
+      .section { padding: 70px 5vw; }
+      .contact-card { padding: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="brand">THE COCO TOWN</div>
+    <div class="nav-phone">Ph: +91 9655466166</div>
+  </nav>
+
+  <!-- Hero Section with Coco Town Entrance Background -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">DTCP Approved</span>
+      <h1 class="hero-title">Your Home Amidst <span>Coconut Groves</span></h1>
+      <p class="hero-p">
+        Located in Kinathukadavu, Coimbatore. Build your dream home enveloped by expansive greenery and fresh water streams.
+      </p>
+      <a href="#villas" class="btn-cta">Explore Plot Layouts</a>
+    </div>
+  </section>
+
+  <!-- Villa Packages Section -->
+  <section id="villas" class="section">
+    <div class="section-header">
+      <h2 class="section-title">Featured Villa Packages</h2>
+      <p class="section-subtitle">Land + Construction options tailored for your family</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>1 BHK Villa</h3>
+          <div class="price-tag">₹18.75 Lakhs</div>
+          <ul class="spec-list">
+            <li><strong>Land Area:</strong> 720 Sqft</li>
+            <li><strong>Built-up Area:</strong> 450 Sqft</li>
+            <li>Tree Line Avenue View</li>
+            <li>24/7 Security & CCTV</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-cta" style="text-align:center;">Inquire Now</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>2 BHK Villa</h3>
+          <div class="price-tag">₹28.25 Lakhs</div>
+          <ul class="spec-list">
+            <li><strong>Land Area:</strong> 1040 Sqft</li>
+            <li><strong>Built-up Area:</strong> 725 Sqft</li>
+            <li>Individual Water Pipeline</li>
+            <li>Children's Play Area</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-cta" style="text-align:center;">Inquire Now</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>3 BHK Villa</h3>
+          <div class="price-tag">₹38.50 Lakhs</div>
+          <ul class="spec-list">
+            <li><strong>Land Area:</strong> 1040 Sqft</li>
+            <li><strong>Built-up Area:</strong> 1250 Sqft</li>
+            <li>Solar Street Lights</li>
+            <li>1L Overhead Tank</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-cta" style="text-align:center;">Inquire Now</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>4 BHK Villa</h3>
+          <div class="price-tag">₹43.25 Lakhs</div>
+          <ul class="spec-list">
+            <li><strong>Land Area:</strong> 1040 Sqft</li>
+            <li><strong>Built-up Area:</strong> 1500 Sqft</li>
+            <li>Secured Compound Wall</li>
+            <li>Premium Plot Location</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-cta" style="text-align:center;">Inquire Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Form Section -->
+  <section id="contact" class="contact-section">
+    <div class="contact-card">
+      <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 10px; text-align: center; color: var(--text-main);">Schedule a Free Site Visit</h2>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 30px; text-align: center;">
+        Leave your details and our team in Kinathukadavu will get back to you immediately.
+      </p>
+
+      <form onsubmit="alert('Thank you! We will contact you shortly.'); return false;">
+        <input type="text" class="form-input" placeholder="Your Full Name" required>
+        <input type="tel" class="form-input" placeholder="Phone Number (+91)" required>
+        <button type="submit" class="btn-cta" style="width: 100%; padding: 18px; margin-top: 10px;">Request Callback</button>
+      </form>
+    </div>
+  </section>
+
+</body>
+</html>
